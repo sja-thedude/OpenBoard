@@ -1,0 +1,7 @@
+<% content_for :page_title, "Edit #{@project.name}" %>
+<div class="mx-auto max-w-xl p-6">
+  <h2 class="mb-6 text-xl font-semibold text-slate-900">Edit project</h2>
+  <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <%= render "projects/form", project: @project %>
+  </div>
+</div>

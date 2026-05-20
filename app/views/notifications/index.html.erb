@@ -1,0 +1,29 @@
+<% content_for :page_title, "Notifications" %>
+<div class="mx-auto max-w-2xl space-y-4 p-6">
+  <div class="flex items-center justify-between">
+    <h2 class="text-xl font-semibold text-slate-900">Notifications</h2>
+    <% if @notifications.any? { |n| !n.read? } %>
+      <%= button_to "Mark all as read", read_all_notifications_path, method: :patch, class: "rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50" %>
+    <% end %>
+  </div>
+
+  <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <% if @notifications.any? %>
+      <ul class="divide-y divide-slate-100">
+        <% @notifications.each do |notification| %>
+          <li class="<%= 'bg-indigo-50/40' unless notification.read? %>">
+            <%= button_to read_notification_path(notification), method: :patch, class: "flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-slate-50" do %>
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full <%= notification.read? ? 'bg-transparent' : 'bg-indigo-500' %>"></span>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm text-slate-700"><%= notification.message %></p>
+                <p class="text-xs text-slate-400"><%= time_ago_in_words(notification.created_at) %> ago</p>
+              </div>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="py-12 text-center text-sm text-slate-400">You're all caught up. 🎉</p>
+    <% end %>
+  </div>
+</div>

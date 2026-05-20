@@ -1,0 +1,5 @@
+<%= form_with model: [task, TimeEntry.new], url: task_time_entries_path(task), id: "time_entry_form", class: "mb-3 flex gap-2" do |f| %>
+  <%= f.number_field :hours, step: 0.25, min: 0, placeholder: "Hrs", class: "w-20 rounded-lg border border-slate-200 px-2 py-1.5 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+  <%= f.text_field :description, placeholder: "What did you do?", class: "flex-1 rounded-lg border border-slate-200 px-2 py-1.5 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+  <%= f.submit "Log", class: "rounded-lg bg-slate-800 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-900" %>
+<% end %>

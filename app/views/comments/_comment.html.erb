@@ -1,0 +1,15 @@
+<div id="comment_<%= comment.id %>" class="flex gap-2">
+  <%= user_avatar(comment.user, size: 8) %>
+  <div class="flex-1 rounded-lg bg-slate-50 px-3 py-2">
+    <div class="flex items-center justify-between">
+      <p class="text-sm font-medium text-slate-700"><%= comment.user.display_name %></p>
+      <div class="flex items-center gap-2">
+        <span class="text-xs text-slate-400"><%= time_ago_in_words(comment.created_at) %> ago</span>
+        <% if policy(comment).destroy? %>
+          <%= button_to comment_path(comment), method: :delete, class: "text-xs text-slate-400 hover:text-rose-500", form: { class: "inline" } do %>×<% end %>
+        <% end %>
+      </div>
+    </div>
+    <p class="mt-0.5 whitespace-pre-wrap text-sm text-slate-600"><%= comment.body %></p>
+  </div>
+</div>

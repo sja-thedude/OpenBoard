@@ -1,0 +1,11 @@
+<div class="h-full overflow-x-auto p-6">
+  <div id="board_columns" class="flex h-full items-start gap-4"
+       data-controller="sortable"
+       data-sortable-kind-value="columns"
+       data-sortable-group-value="columns"
+       data-sortable-url-value="<%= reorder_columns_path %>"
+       data-sortable-handle-value=".js-column-handle">
+    <%= render partial: "columns/column", collection: board.columns.ordered, as: :column %>
+    <%= render "boards/add_column", board: board %>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<% content_for :page_title, @project.name %>
+<div class="flex h-full flex-col">
+  <%= render "projects/header", project: @project, active_board: @board %>
+  <div class="min-h-0 flex-1">
+    <% if @board %>
+      <%= render "boards/board", board: @board %>
+    <% else %>
+      <div class="flex h-full items-center justify-center text-sm text-slate-400">This project has no boards yet.</div>
+    <% end %>
+  </div>
+</div>

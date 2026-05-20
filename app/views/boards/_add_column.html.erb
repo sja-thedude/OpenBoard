@@ -1,0 +1,7 @@
+<div id="add_column" class="w-72 shrink-0">
+  <%= form_with url: board_columns_path(board), method: :post, class: "rounded-xl border border-dashed border-slate-300 bg-white/50 p-3" do |f| %>
+    <%= f.fields_for :column, Column.new do |cf| %>
+      <%= cf.text_field :name, placeholder: "+ Add a column", autocomplete: "off", class: "w-full rounded-lg border-0 bg-transparent px-2 py-1.5 text-sm placeholder-slate-400 focus:ring-0" %>
+    <% end %>
+  <% end %>
+</div>

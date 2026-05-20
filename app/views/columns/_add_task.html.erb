@@ -1,0 +1,7 @@
+<div id="add_task_<%= column.id %>" class="px-3 pb-3">
+  <%= form_with url: column_tasks_path(column), method: :post, class: "mt-1" do |f| %>
+    <%= f.fields_for :task, Task.new do |tf| %>
+      <%= tf.text_field :title, placeholder: "+ Add a task", autocomplete: "off", class: "w-full rounded-lg border border-transparent bg-white/70 px-3 py-2 text-sm placeholder-slate-400 shadow-sm focus:border-indigo-400 focus:bg-white focus:ring-indigo-400" %>
+    <% end %>
+  <% end %>
+</div>

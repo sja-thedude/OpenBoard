@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* Drag-and-drop (Sortable.js) states */
+.sortable-ghost {
+  opacity: 0.4;
+}
+
+.sortable-drag {
+  opacity: 0.9;
+  transform: rotate(2deg);
+}
+
+/* Thin scrollbars for the kanban board */
+.overflow-x-auto::-webkit-scrollbar,
+.overflow-y-auto::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.overflow-x-auto::-webkit-scrollbar-thumb,
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background-color: rgb(203 213 225);
+  border-radius: 9999px;
+}

@@ -1,0 +1,9 @@
+<%= form_with model: [task, Comment.new], url: task_comments_path(task), id: "comment_form", class: "mb-4 flex gap-2" do |f| %>
+  <%= user_avatar(current_user, size: 8) %>
+  <div class="flex-1">
+    <%= f.text_area :body, rows: 2, placeholder: "Write a comment…", class: "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+    <div class="mt-2 text-right">
+      <%= f.submit "Comment", class: "rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700" %>
+    </div>
+  </div>
+<% end %>

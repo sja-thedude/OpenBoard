@@ -1,0 +1,30 @@
+<div id="task_<%= task.id %>_labels">
+  <div class="flex flex-wrap items-center gap-1.5">
+    <% task.task_labels.includes(:label).each do |task_label| %>
+      <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium"
+            style="background-color: <%= task_label.label.color %>; color: <%= task_label.label.text_color %>;">
+        <%= task_label.label.name %>
+        <%= button_to task_label_path(task_label), method: :delete, class: "font-bold leading-none opacity-80 hover:opacity-100", form: { class: "inline" } do %>×<% end %>
+      </span>
+    <% end %>
+
+    <% addable = available_labels.where.not(id: task.label_ids) %>
+    <% if addable.any? %>
+      <details class="relative inline-block">
+        <summary class="inline-flex cursor-pointer list-none items-center gap-1 rounded-full border border-dashed border-slate-300 px-2.5 py-0.5 text-xs text-slate-500 hover:border-slate-400">+ Label</summary>
+        <div class="absolute left-0 z-10 mt-1 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg">
+          <% addable.each do |label| %>
+            <%= button_to task_task_labels_path(task, label_id: label.id), method: :post, class: "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-slate-50" do %>
+              <span class="h-3 w-3 rounded-full" style="background-color: <%= label.color %>"></span>
+              <%= label.name %>
+            <% end %>
+          <% end %>
+        </div>
+      </details>
+    <% end %>
+
+    <% if task.labels.empty? && addable.empty? %>
+      <span class="text-xs text-slate-400">No labels available. <%= link_to "Create one", labels_path, class: "text-indigo-500 hover:underline" %>.</span>
+    <% end %>
+  </div>
+</div>

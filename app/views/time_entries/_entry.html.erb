@@ -1,0 +1,12 @@
+<li id="time_entry_<%= time_entry.id %>" class="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-1.5 text-sm">
+  <div class="min-w-0">
+    <span class="font-medium text-slate-700"><%= number_with_precision(time_entry.hours, precision: 2, strip_insignificant_zeros: true) %>h</span>
+    <span class="text-slate-500"><%= time_entry.description.presence || "—" %></span>
+  </div>
+  <div class="flex items-center gap-2 text-xs text-slate-400">
+    <span><%= time_entry.date.strftime("%b %-d") %></span>
+    <% if policy(time_entry).destroy? %>
+      <%= button_to time_entry_path(time_entry), method: :delete, class: "hover:text-rose-500", form: { class: "inline" } do %>×<% end %>
+    <% end %>
+  </div>
+</li>

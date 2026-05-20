@@ -1,0 +1,13 @@
+<li class="flex gap-3">
+  <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm"><%= activity.icon %></span>
+  <div class="min-w-0 text-sm">
+    <p class="text-slate-700">
+      <span class="font-medium"><%= activity.user.display_name %></span>
+      <%= activity.description %>
+    </p>
+    <p class="text-xs text-slate-400">
+      <%= time_ago_in_words(activity.created_at) %> ago
+      <% if activity.task %>· <%= link_to activity.task.title.truncate(30), task_path(activity.task), data: { turbo_frame: "modal" }, class: "text-indigo-500 hover:underline" %><% end %>
+    </p>
+  </div>
+</li>

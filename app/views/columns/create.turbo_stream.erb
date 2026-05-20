@@ -1,0 +1,6 @@
+<%= turbo_stream.before "add_column" do %>
+  <%= render "columns/column", column: @column %>
+<% end %>
+<%= turbo_stream.replace "add_column" do %>
+  <%= render "boards/add_column", board: @board %>
+<% end %>

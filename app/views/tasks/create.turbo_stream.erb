@@ -1,0 +1,6 @@
+<%= turbo_stream.append "column_#{@column.id}_tasks" do %>
+  <%= render "tasks/card", task: @task %>
+<% end %>
+<%= turbo_stream.replace "add_task_#{@column.id}" do %>
+  <%= render "columns/add_task", column: @column %>
+<% end %>

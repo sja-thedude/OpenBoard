@@ -1,0 +1,37 @@
+<div class="border-b border-slate-200 bg-white px-6 pt-5">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <h2 class="text-xl font-semibold text-slate-900"><%= project.name %></h2>
+      <% if project.archived? %>
+        <span class="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-700">Archived</span>
+      <% end %>
+    </div>
+    <div class="flex items-center gap-2">
+      <% if policy(project).archive? %>
+        <% if project.active? %>
+          <%= button_to "Archive", archive_project_path(project), method: :patch, class: "rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50" %>
+        <% else %>
+          <%= button_to "Restore", unarchive_project_path(project), method: :patch, class: "rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50" %>
+        <% end %>
+      <% end %>
+      <% if policy(project).settings? %>
+        <%= link_to "Settings", project_settings_path(project), class: "rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50" %>
+      <% end %>
+    </div>
+  </div>
+
+  <% if project.description.present? %>
+    <p class="mt-1 max-w-3xl text-sm text-slate-500"><%= project.description %></p>
+  <% end %>
+
+  <% if project.boards.size > 1 %>
+    <div class="mt-4 flex gap-1">
+      <% project.boards.order(:created_at).each do |b| %>
+        <%= link_to b.name, board_path(b),
+            class: "rounded-t-lg px-3 py-2 text-sm font-medium #{b.id == active_board.id ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-slate-500 hover:text-slate-700'}" %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="h-4"></div>
+  <% end %>
+</div>

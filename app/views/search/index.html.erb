@@ -1,0 +1,56 @@
+<% content_for :page_title, "Search" %>
+<div class="mx-auto max-w-3xl space-y-6 p-6">
+  <%= form_with url: search_path, method: :get, class: "relative" do |f| %>
+    <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+    <%= f.search_field :q, value: @query, autofocus: true, placeholder: "Search tasks, projects and comments…", class: "w-full rounded-xl border border-slate-300 py-3 pl-11 pr-3 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+  <% end %>
+
+  <% if @query.blank? %>
+    <p class="py-12 text-center text-sm text-slate-400">Type above to search across your organization.</p>
+  <% else %>
+    <p class="text-sm text-slate-500"><%= @result_count %> result<%= "s" unless @result_count == 1 %> for “<%= @query %>”</p>
+
+    <% if @projects.any? %>
+      <section>
+        <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Projects</h3>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm divide-y divide-slate-100">
+          <% @projects.each do |project| %>
+            <%= link_to project_path(project), class: "flex items-center justify-between px-4 py-3 hover:bg-slate-50" do %>
+              <span class="text-sm font-medium text-slate-700"><%= project.name %></span>
+              <span class="text-xs text-slate-400"><%= project.progress %>%</span>
+            <% end %>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <% if @tasks.any? %>
+      <section>
+        <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Tasks</h3>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-sm divide-y divide-slate-100">
+          <% @tasks.each do |task| %>
+            <%= render "tasks/list_item", task: task %>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <% if @comments.any? %>
+      <section>
+        <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Comments</h3>
+        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm divide-y divide-slate-100">
+          <% @comments.each do |comment| %>
+            <%= link_to task_path(comment.task), data: { turbo_frame: "modal" }, class: "block px-4 py-3 hover:bg-slate-50" do %>
+              <p class="text-sm text-slate-600"><%= truncate(comment.body, length: 120) %></p>
+              <p class="mt-0.5 text-xs text-slate-400"><%= comment.user.display_name %> on <%= comment.task.title %></p>
+            <% end %>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <% if @result_count.zero? %>
+      <p class="py-12 text-center text-sm text-slate-400">No matches found.</p>
+    <% end %>
+  <% end %>
+</div>

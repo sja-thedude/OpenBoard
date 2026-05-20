@@ -1,0 +1,41 @@
+<%= form_with model: task, url: task_path(task), method: :patch, id: "task_form_#{task.id}", class: "space-y-4" do |f| %>
+  <% if task.errors.any? %>
+    <div class="rounded-lg border border-rose-200 bg-rose-50 p-2 text-xs text-rose-700"><%= task.errors.full_messages.to_sentence %></div>
+  <% end %>
+  <div>
+    <%= f.label :title, class: "sr-only" %>
+    <%= f.text_field :title, class: "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium focus:border-indigo-400 focus:ring-indigo-400" %>
+  </div>
+
+  <div>
+    <label class="mb-1 block text-xs font-medium text-slate-500">Description</label>
+    <%= f.text_area :description, rows: 4, placeholder: "Add a more detailed description…", class: "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3">
+    <div>
+      <label class="mb-1 block text-xs font-medium text-slate-500">Status</label>
+      <%= f.select :status, Task.statuses.keys.map { |s| [s.humanize, s] }, {}, class: "w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+    </div>
+    <div>
+      <label class="mb-1 block text-xs font-medium text-slate-500">Priority</label>
+      <%= f.select :priority, Task.priorities.keys.map { |p| [p.humanize, p] }, {}, class: "w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+    </div>
+    <div>
+      <label class="mb-1 block text-xs font-medium text-slate-500">Assignee</label>
+      <%= f.select :assignee_id,
+            options_from_collection_for_select(current_organization.users.ordered, :id, :display_name, task.assignee_id),
+            { include_blank: "Unassigned" },
+            class: "w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+    </div>
+    <div>
+      <label class="mb-1 block text-xs font-medium text-slate-500">Due date</label>
+      <%= f.date_field :due_date, class: "w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-end gap-2">
+    <span class="text-xs text-slate-400">Last updated <%= time_ago_in_words(task.updated_at) %> ago</span>
+    <%= f.submit "Save changes", class: "rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700" %>
+  </div>
+<% end %>

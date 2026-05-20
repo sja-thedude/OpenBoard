@@ -1,0 +1,84 @@
+<% content_for :page_title, "Dashboard" %>
+<div class="p-6 space-y-6">
+  <div>
+    <h2 class="text-2xl font-semibold text-slate-900">Good to see you, <%= current_user.display_name.split(" ").first %> 👋</h2>
+    <p class="text-sm text-slate-500">Here's what's happening across <%= current_organization.name %>.</p>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <%= render "dashboard/stat", label: "My open tasks", value: @stats[:open_tasks], accent: "text-indigo-600" %>
+    <%= render "dashboard/stat", label: "Overdue", value: @stats[:overdue], accent: "text-rose-600" %>
+    <%= render "dashboard/stat", label: "Active projects", value: @stats[:projects], accent: "text-sky-600" %>
+    <%= render "dashboard/stat", label: "Completed by me", value: @stats[:completed], accent: "text-emerald-600" %>
+  </div>
+
+  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    <!-- Left: my tasks + overdue -->
+    <div class="space-y-6 lg:col-span-2">
+      <% if @overdue_tasks.any? %>
+        <section class="rounded-xl border border-rose-200 bg-rose-50/50 p-5">
+          <h3 class="mb-3 flex items-center gap-2 font-semibold text-rose-700">
+            <span class="h-2 w-2 rounded-full bg-rose-500"></span> Overdue tasks
+          </h3>
+          <div class="divide-y divide-rose-100">
+            <% @overdue_tasks.each do |task| %>
+              <%= render "tasks/list_item", task: task %>
+            <% end %>
+          </div>
+        </section>
+      <% end %>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 class="mb-3 font-semibold text-slate-900">Assigned to me</h3>
+        <% if @my_tasks.any? %>
+          <div class="divide-y divide-slate-100">
+            <% @my_tasks.each do |task| %>
+              <%= render "tasks/list_item", task: task %>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="py-6 text-center text-sm text-slate-400">No tasks assigned to you. Enjoy the calm. ☕</p>
+        <% end %>
+      </section>
+
+      <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div class="mb-4 flex items-center justify-between">
+          <h3 class="font-semibold text-slate-900">Project progress</h3>
+          <%= link_to "All projects", projects_path, class: "text-sm text-indigo-600 hover:text-indigo-700" %>
+        </div>
+        <% if @projects.any? %>
+          <div class="space-y-4">
+            <% @projects.each do |project| %>
+              <%= link_to project_path(project), class: "block group" do %>
+                <div class="mb-1 flex items-center justify-between text-sm">
+                  <span class="font-medium text-slate-700 group-hover:text-indigo-600"><%= project.name %></span>
+                  <span class="text-slate-400"><%= project.progress %>%</span>
+                </div>
+                <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div class="h-full rounded-full bg-indigo-500" style="width: <%= project.progress %>%"></div>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="py-4 text-center text-sm text-slate-400">No active projects yet.</p>
+        <% end %>
+      </section>
+    </div>
+
+    <!-- Right: activity feed -->
+    <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h3 class="mb-4 font-semibold text-slate-900">Recent activity</h3>
+      <% if @activities.any? %>
+        <ol class="space-y-4">
+          <% @activities.each do |activity| %>
+            <%= render "activities/activity", activity: activity %>
+          <% end %>
+        </ol>
+      <% else %>
+        <p class="py-4 text-center text-sm text-slate-400">No activity yet.</p>
+      <% end %>
+    </section>
+  </div>
+</div>

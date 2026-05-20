@@ -1,0 +1,43 @@
+<% content_for :page_title, "Labels" %>
+<div class="mx-auto max-w-2xl space-y-6 p-6">
+  <div>
+    <h2 class="text-xl font-semibold text-slate-900">Labels</h2>
+    <p class="text-sm text-slate-500">Organization-wide labels you can apply to any task.</p>
+  </div>
+
+  <% if policy(Label).create? %>
+    <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <%= form_with model: @label, class: "flex flex-wrap items-end gap-3" do |f| %>
+        <div class="flex-1">
+          <%= f.label :name, class: "mb-1 block text-sm font-medium text-slate-700" %>
+          <%= f.text_field :name, placeholder: "Bug", class: "w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-400 focus:ring-indigo-400" %>
+        </div>
+        <div>
+          <%= f.label :color, class: "mb-1 block text-sm font-medium text-slate-700" %>
+          <%= f.color_field :color, class: "h-10 w-16 rounded-lg border border-slate-300" %>
+        </div>
+        <%= f.submit "Add label", class: "rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700" %>
+      <% end %>
+    </section>
+  <% end %>
+
+  <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <% if @labels.any? %>
+      <ul class="divide-y divide-slate-100">
+        <% @labels.each do |label| %>
+          <li class="flex items-center justify-between py-3">
+            <span class="inline-flex items-center rounded-full px-3 py-1 text-sm font-medium" style="background-color: <%= label.color %>; color: <%= label.text_color %>;"><%= label.name %></span>
+            <% if policy(label).update? %>
+              <div class="flex items-center gap-3 text-sm">
+                <%= link_to "Edit", edit_label_path(label), class: "text-slate-500 hover:text-indigo-600" %>
+                <%= button_to "Delete", label_path(label), method: :delete, form: { data: { turbo_confirm: "Delete this label?" } }, class: "text-slate-400 hover:text-rose-600" %>
+              </div>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="py-4 text-center text-sm text-slate-400">No labels yet.</p>
+    <% end %>
+  </section>
+</div>

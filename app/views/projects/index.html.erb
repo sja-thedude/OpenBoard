@@ -1,0 +1,34 @@
+<% content_for :page_title, "Projects" %>
+<div class="p-6 space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-2xl font-semibold text-slate-900">Projects</h2>
+      <p class="text-sm text-slate-500"><%= @active_projects.size %> active · <%= @archived_projects.size %> archived</p>
+    </div>
+    <%= link_to "New project", new_project_path, class: "rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700" %>
+  </div>
+
+  <% if @active_projects.any? %>
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <% @active_projects.each do |project| %>
+        <%= render "projects/card", project: project %>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
+      <p class="text-slate-500">No active projects yet.</p>
+      <%= link_to "Create your first project", new_project_path, class: "mt-2 inline-block text-sm font-medium text-indigo-600 hover:text-indigo-700" %>
+    </div>
+  <% end %>
+
+  <% if @archived_projects.any? %>
+    <div>
+      <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-400">Archived</h3>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <% @archived_projects.each do |project| %>
+          <%= render "projects/card", project: project %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

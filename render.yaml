@@ -1,0 +1,50 @@
+# Render.com Blueprint for OpenBoard
+# Docs: https://render.com/docs/blueprint-spec
+#
+# Deploy: in Render, choose "New +" -> "Blueprint", point it at this repo,
+# then set the RAILS_MASTER_KEY env var (value from config/master.key).
+
+databases:
+  - name: openboard-db
+    databaseName: openboard
+    user: openboard
+    plan: free
+
+services:
+  - type: redis
+    name: openboard-redis
+    plan: free
+    ipAllowList: [] # only allow internal connections
+    maxmemoryPolicy: noeviction
+
+  - type: web
+    name: openboard
+    runtime: ruby
+    plan: free
+    buildCommand: "./bin/render-build.sh"
+    startCommand: "bundle exec puma -C config/puma.rb"
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: openboard-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: openboard-redis
+          property: connectionString
+      - key: RAILS_MASTER_KEY
+        sync: false # set this manually in the Render dashboard
+      - key: APP_HOST
+        sync: false # e.g. openboard.onrender.com (used for mailer URLs)
+      - key: RAILS_ENV
+        value: production
+      - key: RACK_ENV
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true"
+      - key: RAILS_LOG_TO_STDOUT
+        value: "true"
+      - key: WEB_CONCURRENCY
+        value: "2"

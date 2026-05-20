@@ -1,0 +1,7 @@
+<%= turbo_stream.replace "task_card_#{@task.id}" do %>
+  <%= render "tasks/card", task: @task %>
+<% end %>
+<%= turbo_stream.replace "task_form_#{@task.id}" do %>
+  <%= render "tasks/form", task: @task %>
+<% end %>
+<%= turbo_stream.update "modal_task_title", @task.title %>

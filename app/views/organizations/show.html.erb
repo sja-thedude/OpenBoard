@@ -1,0 +1,60 @@
+<% content_for :page_title, "Organization" %>
+<div class="mx-auto max-w-3xl space-y-6 p-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-xl font-semibold text-slate-900"><%= @organization.name %></h2>
+      <p class="text-sm text-slate-500">openboard.app/<%= @organization.slug %></p>
+    </div>
+    <% if policy(@organization).edit? %>
+      <%= link_to "Edit", edit_organization_path, class: "rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-50" %>
+    <% end %>
+  </div>
+
+  <!-- Stats -->
+  <div class="grid grid-cols-3 gap-4">
+    <%= render "dashboard/stat", label: "Members", value: @stats[:members], accent: "text-indigo-600" %>
+    <%= render "dashboard/stat", label: "Projects", value: @stats[:projects], accent: "text-sky-600" %>
+    <%= render "dashboard/stat", label: "Tasks", value: @stats[:tasks], accent: "text-emerald-600" %>
+  </div>
+
+  <!-- Billing -->
+  <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h3 class="mb-4 font-semibold text-slate-800">Billing &amp; plan</h3>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <% Organization.plans.keys.each do |plan| %>
+        <% current = @organization.plan == plan %>
+        <div class="rounded-xl border p-4 <%= current ? 'border-indigo-400 bg-indigo-50/40' : 'border-slate-200' %>">
+          <div class="flex items-center justify-between">
+            <p class="font-medium capitalize text-slate-800"><%= plan %></p>
+            <% if current %><span class="rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-medium text-white">Current</span><% end %>
+          </div>
+          <p class="mt-2 text-2xl font-semibold text-slate-900">
+            <%= plan == "free" ? "$0" : (plan == "pro" ? "$12" : "$29") %><span class="text-sm font-normal text-slate-400">/mo</span>
+          </p>
+          <p class="mt-1 text-xs text-slate-500">
+            <%= plan == "free" ? "Up to 3 projects" : (plan == "pro" ? "Unlimited projects" : "SSO + priority support") %>
+          </p>
+        </div>
+      <% end %>
+    </div>
+    <% if policy(@organization).edit? %>
+      <p class="mt-4 text-sm text-slate-500">Change your plan from the <%= link_to "edit page", edit_organization_path, class: "text-indigo-600 hover:underline" %>.</p>
+    <% end %>
+  </section>
+
+  <!-- Team -->
+  <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div class="mb-4 flex items-center justify-between">
+      <h3 class="font-semibold text-slate-800">Team</h3>
+      <%= link_to "Manage members", members_path, class: "text-sm text-indigo-600 hover:text-indigo-700" %>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <% @members.limit(12).each do |member| %>
+        <div class="flex items-center gap-2 rounded-lg border border-slate-100 px-2.5 py-1.5">
+          <%= user_avatar(member, size: 7, text: "text-[10px]") %>
+          <span class="text-sm text-slate-600"><%= member.display_name %></span>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</div>

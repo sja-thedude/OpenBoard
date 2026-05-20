@@ -1,0 +1,9 @@
+<%= turbo_stream.append "time_entries" do %>
+  <%= render "time_entries/entry", time_entry: @time_entry %>
+<% end %>
+<%= turbo_stream.replace "time_entry_form" do %>
+  <%= render "time_entries/form", task: @task %>
+<% end %>
+<%= turbo_stream.update "time_total" do %>
+  <%= render "time_entries/total", task: @task %>
+<% end %>
